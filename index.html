@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengenalan Building Information Modeling (BIM) — Slide Interaktif</title>
+  <meta
+    name="description"
+    content="Slide presentasi interaktif mengenai Building Information Modeling (BIM): definisi, tiga pilar konsep utama, eksplorasi lapisan model 3D, dan manfaat utama pada siklus proyek konstruksi."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./index.css" />
+</head>
+<body>
+  <main class="presentation-stage" id="presentation-stage">
+    <article class="slide-canvas" id="bim-slide" aria-label="Slide Pengenalan Building Information Modeling">
+      <!-- Top Editorial Header -->
+      <header class="slide-topbar">
+        <div class="slide-meta">
+          <span class="slide-numeral">SLIDE 01 / 01</span>
+          <span class="slide-divider-dot" aria-hidden="true"></span>
+          <span>PENGANTAR TRANSFORMASI KONSTRUKSI DIGITAL</span>
+          <span class="slide-divider-dot" aria-hidden="true"></span>
+          <span>ISO 19650 FRAMEWORK</span>
+        </div>
+
+        <div class="slide-controls">
+          <button
+            type="button"
+            class="ctrl-btn"
+            id="btn-explode-toggle"
+            aria-pressed="false"
+            title="Urai lapisan model secara vertikal (Pintasan: E)"
+          >
+            <span id="explode-label">Urai Lapisan 3D</span>
+          </button>
+          <button
+            type="button"
+            class="ctrl-btn"
+            id="btn-theme-toggle"
+            aria-label="Ganti tema warna slide"
+            title="Ganti tema Terang / Gelap (Pintasan: T)"
+          >
+            <span id="theme-label">Mode Gelap</span>
+          </button>
+          <button
+            type="button"
+            class="ctrl-btn"
+            id="btn-fullscreen"
+            aria-label="Tampilkan layar penuh"
+            title="Mode Presentasi Layar Penuh (Pintasan: F)"
+          >
+            <span>Layar Penuh</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Two-Column Slide Content -->
+      <div class="slide-body">
+        <!-- Left Column: Definition & Core Concept -->
+        <section class="narrative-column" aria-labelledby="slide-main-heading">
+          <div class="headline-group">
+            <p class="eyebrow">DEFINISI &amp; PARADIGMA INTI</p>
+            <h1 class="slide-title" id="slide-main-heading">
+              Building Information Modeling (BIM)
+            </h1>
+            <p class="slide-definition">
+              <strong>BIM bukan sekadar gambar 3D</strong>, melainkan proses pembuatan dan pengelolaan
+              <strong>representasi digital terpadu</strong> atas karakteristik fisik serta fungsional bangunan—menyatukan
+              geometri parametrik dan basis data informasi sebagai acuan keputusan dari tahap perencanaan,
+              konstruksi, hingga operasional aset.
+            </p>
+          </div>
+
+          <!-- Interactive 3 Core Pillars -->
+          <div class="concept-module" role="region" aria-label="Tiga Pilar Konsep BIM">
+            <div class="concept-header">
+              <span class="concept-label">KONSEP UTAMA (PILIH PILAR)</span>
+              <div class="concept-tabs" role="tablist" aria-label="Pilar Konsep BIM">
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-parametric"
+                  class="concept-tab is-active"
+                  aria-selected="true"
+                  data-concept="parametric"
+                >
+                  1. Objek Parametrik 3D
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-information"
+                  class="concept-tab"
+                  aria-selected="false"
+                  data-concept="information"
+                >
+                  2. Informasi Terstruktur (I)
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-cde"
+                  class="concept-tab"
+                  aria-selected="false"
+                  data-concept="cde"
+                >
+                  3. Kolaborasi Terpusat (CDE)
+                </button>
+              </div>
+            </div>
+
+            <div class="concept-detail" id="concept-detail-panel" aria-live="polite">
+              <span class="concept-formula" id="concept-badge">GEOMETRI CERDAS</span>
+              <p class="concept-copy" id="concept-description">
+                Setiap komponen (kolom, dinding, ducting) saling terhubung secara relasional. Perubahan dimensi pada
+                <strong>satu tampak otomatis memperbarui</strong> denah, potongan, tampak, dan daftar volume secara instan.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: Interactive Federated BIM Model & Element Metadata -->
+        <section class="visual-column" aria-label="Simulasi Model BIM Terpadu">
+          <div class="layer-toolbar">
+            <span class="layer-caption">MODEL FEDERASI MULTIDISIPLIN</span>
+            <div class="layer-buttons" role="group" aria-label="Filter disiplin BIM">
+              <button
+                type="button"
+                class="layer-btn is-active"
+                id="btn-layer-all"
+                data-layer="all"
+              >
+                Terpadu
+              </button>
+              <button
+                type="button"
+                class="layer-btn"
+                id="btn-layer-arch"
+                data-layer="arch"
+              >
+                <span class="swatch swatch-arch" aria-hidden="true"></span>Arsitektur
+              </button>
+              <button
+                type="button"
+                class="layer-btn"
+                id="btn-layer-struct"
+                data-layer="struct"
+              >
+                <span class="swatch swatch-struct" aria-hidden="true"></span>Struktur
+              </button>
+              <button
+                type="button"
+                class="layer-btn"
+                id="btn-layer-mep"
+                data-layer="mep"
+              >
+                <span class="swatch swatch-mep" aria-hidden="true"></span>MEP
+              </button>
+            </div>
+          </div>
+
+          <!-- Isometric Cutaway Building SVG -->
+          <div class="model-viewport" id="model-viewport">
+            <svg
+              class="bim-svg"
+              id="bim-isometric-svg"
+              viewBox="0 0 460 245"
+              role="img"
+              aria-label="Diagram isometrik model bangunan BIM tiga lapis: Struktur, MEP, dan Arsitektur"
+            >
+              <!-- Subtle Isometric Reference Axes -->
+              <g opacity="0.28" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 3">
+                <line x1="230" y1="132" x2="72" y2="196" />
+                <line x1="230" y1="132" x2="388" y2="196" />
+                <line x1="230" y1="22" x2="230" y2="236" />
+              </g>
+
+              <!-- LAYER 1: STRUKTUR (Pondasi, Kolom, Balok & Core) -->
+              <g class="bim-layer" id="svg-layer-struct" data-layer-group="struct">
+                <!-- Pelat Pondasi Dasar -->
+                <polygon
+                  points="230,140 356,190 230,236 104,190"
+                  fill="var(--accent-terracotta-soft)"
+                  stroke="var(--accent-terracotta)"
+                  stroke-width="1.5"
+                />
+                <polygon
+                  points="104,190 230,236 230,243 104,197"
+                  fill="var(--accent-terracotta)"
+                  opacity="0.55"
+                />
+                <polygon
+                  points="356,190 230,236 230,243 356,197"
+                  fill="var(--accent-terracotta)"
+                  opacity="0.35"
+                />
+
+                <!-- Core Geser Tengah -->
+                <polygon
+                  points="230,72 256,83 256,184 230,195 204,184 204,83"
+                  fill="var(--accent-terracotta-soft)"
+                  stroke="var(--accent-terracotta)"
+                  stroke-width="1.3"
+                />
+                <line x1="230" y1="72" x2="230" y2="195" stroke="var(--accent-terracotta)" stroke-width="1.1" />
+
+                <!-- Kolom Perimeter Struktur -->
+                <g stroke="var(--accent-terracotta)" stroke-width="3.4" stroke-linecap="round">
+                  <line x1="126" y1="186" x2="126" y2="96" />
+                  <line x1="178" y1="165" x2="178" y2="75" />
+                  <line x1="282" y1="165" x2="282" y2="75" />
+                  <line x1="334" y1="186" x2="334" y2="96" />
+                  <line x1="230" y1="224" x2="230" y2="134" />
+                </g>
+
+                <!-- Balok Induk Lantai 2 & Ring Balk -->
+                <g fill="none" stroke="var(--accent-terracotta)" stroke-width="2.1" stroke-linejoin="round">
+                  <!-- Grid Balok Tengah -->
+                  <polygon points="230,104 334,145 230,184 126,145" />
+                  <!-- Grid Ring Balk Atap -->
+                  <polygon points="230,56 334,96 230,134 126,96" />
+                  <line x1="178" y1="75" x2="282" y2="115" stroke-width="1.5" />
+                  <line x1="282" y1="75" x2="178" y2="115" stroke-width="1.5" />
+                </g>
+              </g>
+
+              <!-- LAYER 2: MEP (Ducting HVAC, Pipa Riser & Koordinasi Clash-Free) -->
+              <g class="bim-layer" id="svg-layer-mep" data-layer-group="mep">
+                <!-- Pipa Riser Vertikal -->
+                <line
+                  x1="196"
+                  y1="188"
+                  x2="196"
+                  y2="86"
+                  stroke="var(--accent-teal)"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                />
+                <!-- Jalur Utama Ducting HVAC -->
+                <polyline
+                  points="146,142 230,108 314,142"
+                  fill="none"
+                  stroke="var(--accent-teal)"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <!-- Cabang Distribusi Pipa & Diffuser -->
+                <g stroke="var(--accent-teal)" stroke-width="2.2" fill="none" stroke-linecap="round">
+                  <line x1="184" y1="127" x2="162" y2="154" />
+                  <line x1="276" y1="127" x2="298" y2="154" />
+                  <line x1="230" y1="108" x2="230" y2="156" />
+                </g>
+                <!-- Node Diffuser & Titik Koordinasi Clash-Free -->
+                <circle cx="162" cy="154" r="3.6" fill="var(--accent-teal)" />
+                <circle cx="298" cy="154" r="3.6" fill="var(--accent-teal)" />
+                <circle cx="230" cy="156" r="3.6" fill="var(--accent-teal)" />
+                <!-- Penanda Koordinasi Bebas Benturan (Clash Resolved) -->
+                <g transform="translate(276, 127)">
+                  <circle r="7.5" fill="var(--bg-slide)" stroke="var(--accent-teal)" stroke-width="2" />
+                  <path d="M-3,0.2 L-0.8,2.4 L3.4,-2.2" fill="none" stroke="var(--accent-teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+              </g>
+
+              <!-- LAYER 3: ARSITEKTUR (Selubung Fasad Low-E, Pelat & Atap) -->
+              <g class="bim-layer" id="svg-layer-arch" data-layer-group="arch">
+                <!-- Pelat Lantai 2 Transparan -->
+                <polygon
+                  points="230,100 342,144 230,186 118,144"
+                  fill="var(--accent-cobalt-soft)"
+                  stroke="var(--accent-cobalt)"
+                  stroke-width="1.2"
+                />
+                <!-- Selubung Fasad Curtain Wall Kiri -->
+                <polygon
+                  points="118,92 230,136 230,186 118,144"
+                  fill="var(--accent-cobalt-soft)"
+                  stroke="var(--accent-cobalt)"
+                  stroke-width="1.4"
+                />
+                <!-- Selubung Fasad Curtain Wall Kanan -->
+                <polygon
+                  points="342,92 230,136 230,186 342,144"
+                  fill="var(--accent-cobalt-soft)"
+                  stroke="var(--accent-cobalt)"
+                  stroke-width="1.4"
+                />
+                <!-- Garis Mullion Fasad -->
+                <g stroke="var(--accent-cobalt)" stroke-width="0.9" opacity="0.65">
+                  <line x1="155" y1="106.5" x2="155" y2="158" />
+                  <line x1="192" y1="121" x2="192" y2="172" />
+                  <line x1="268" y1="121" x2="268" y2="172" />
+                  <line x1="305" y1="106.5" x2="305" y2="158" />
+                </g>
+                <!-- Pelat Kanopi Atap -->
+                <polygon
+                  points="230,44 352,92 230,136 108,92"
+                  fill="var(--accent-cobalt-soft)"
+                  stroke="var(--accent-cobalt)"
+                  stroke-width="1.8"
+                />
+                <!-- Skylight / Bukaan Inti Atap -->
+                <polygon
+                  points="230,66 266,80 230,94 194,80"
+                  fill="var(--bg-slide)"
+                  stroke="var(--accent-cobalt)"
+                  stroke-width="1.3"
+                />
+              </g>
+
+              <!-- Callout Labels -->
+              <g font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-secondary)">
+                <text x="360" y="88" text-anchor="start">ARSITEKTUR (3D)</text>
+                <text x="360" y="138" text-anchor="start">MEP + CLASH CHECK</text>
+                <text x="360" y="192" text-anchor="start">STRUKTUR &amp; QTO</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Live BIM Parameter / Metadata Readout ("The I in BIM") -->
+          <div class="inspector-bar" id="bim-inspector" aria-live="polite">
+            <div class="inspector-cell">
+              <span class="inspector-key">OBJEK &amp; SPESIFIKASI</span>
+              <span class="inspector-val" id="meta-object">Model Federasi Terpadu (LOD 350)</span>
+            </div>
+            <div class="inspector-cell">
+              <span class="inspector-key">KUANTITAS (5D) &amp; JADWAL (4D)</span>
+              <span class="inspector-val" id="meta-quantity">3 Disiplin · Sinkronisasi Real-Time</span>
+            </div>
+            <div class="inspector-cell">
+              <span class="inspector-key">STATUS KOORDINASI</span>
+              <span class="inspector-status" id="meta-status">0 Konflik (Clash-Free)</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom Strip: 4 Manfaat Utama BIM -->
+      <footer class="benefits-strip" aria-label="Empat Manfaat Utama BIM">
+        <div class="benefit-item" id="benefit-clash" data-target-layer="mep" tabindex="0">
+          <div class="benefit-head">
+            <span class="benefit-num">01</span>
+            <h2 class="benefit-title">Deteksi Benturan Dini</h2>
+          </div>
+          <p class="benefit-desc">
+            Mengidentifikasi konflik antar pipa MEP, balok struktur, dan arsitektur secara digital sebelum kerja lapangan dimulai.
+          </p>
+        </div>
+
+        <div class="benefit-item" id="benefit-qto" data-target-layer="struct" tabindex="0">
+          <div class="benefit-head">
+            <span class="benefit-num">02</span>
+            <h2 class="benefit-title">Akurasi Volume &amp; Biaya (5D)</h2>
+          </div>
+          <p class="benefit-desc">
+            Perhitungan <em>Quantity Take-Off</em> (beton, baja, fasad) diekstrak otomatis dari model sehingga estimasi RAB jauh lebih presisi.
+          </p>
+        </div>
+
+        <div class="benefit-item" id="benefit-collab" data-target-layer="all" tabindex="0">
+          <div class="benefit-head">
+            <span class="benefit-num">03</span>
+            <h2 class="benefit-title">Kolaborasi Satu Sumber Data</h2>
+          </div>
+          <p class="benefit-desc">
+            Arsitek, insinyur struktur, kontraktor, dan pemilik proyek bekerja pada <em>Single Source of Truth</em> yang meminimalkan <em>rework</em>.
+          </p>
+        </div>
+
+        <div class="benefit-item" id="benefit-lifecycle" data-target-layer="arch" tabindex="0">
+          <div class="benefit-head">
+            <span class="benefit-num">04</span>
+            <h2 class="benefit-title">Manajemen Siklus Hidup (6D/7D)</h2>
+          </div>
+          <p class="benefit-desc">
+            Model <em>as-built</em> menyimpan spesifikasi peralatan, analisis energi, dan jadwal pemeliharaan gedung jangka panjang.
+          </p>
+        </div>
+      </footer>
+    </article>
+
+    <p class="stage-hint">
+      Interaktif: Klik lapisan model / manfaat di atas · Pintasan keyboard:
+      <kbd>1</kbd>–<kbd>4</kbd> Lapisan · <kbd>E</kbd> Urai 3D · <kbd>T</kbd> Tema · <kbd>F</kbd> Layar Penuh
+    </p>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
